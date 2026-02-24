@@ -1,0 +1,566 @@
+/* CSS BY Dereck Welch */
+
+/* IMPORTED FONTS*/
+/* IMPORT "INTER" FROM GOOGLE FONTS"*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* CSS RESET */
+/* http://meyerweb.com/eric/tools/css/reset/
+v2.0 | 20110126
+License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+body {
+    line-height: 1;
+}
+ol, ul {
+    list-style: none;
+}
+blockquote, q {
+    quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+    content: '';
+    content: none;
+}
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* ROOT VARIABLES */
+:root {
+    --blue: #007BFF;
+    --red: #FF4500;
+    --white: #EAEAEA;
+    --black: #000000;
+    --charcoal: #333333;
+    --font: "Inter", sans-serif;
+}
+
+
+/* GLOBAL STYLES (MOBILE FIRST (SMALL) */
+h1 { font-size: 2.5rem; font-weight: 900; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.75rem; font-weight: 600; }
+h4 { font-size: 1.5rem; font-weight: 500; }
+h5 { font-size: 1.25rem; font-weight: 500;}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    
+}
+/* MIN-WIDTH OF THE PAGE SHOULD NOT GO BELOW 400PX */
+
+/* ADD A DIV WITH THE CLASS OF CONTAINER TO EVERY CONTENT CONTAINER THIS IS ALLOW THE BASE ELEMENTS TO BE 100% WIDTH, BUT CONSTRAIN THE ACTUAL CONTENT TO 90% */
+.container {
+    width: 100%;
+    min-width: 480px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* THIS ONE IS DONE FOR YOU */
+#bar-chart {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 1rem;
+    height: 300px;
+    width: 100%;
+    max-width: 800px;
+    padding: 1rem;
+    position: relative;
+}
+/* ADD ON TRANSITION ON HEIGHT */
+.bar {
+    width: 50px;
+    background: var(--charcoal);
+    border-radius: 10px;
+    position: relative;
+    transition: ;
+    height: 0;
+}
+/* THIS ONE IS DONE FOR YOU */
+.bar::after {
+    content: attr(data-year);
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--white);
+}
+@keyframes stepUp {
+    0% {
+        height: 0;
+    }
+    100% {
+        height: var(--height);
+    }
+}
+/* ADD ANIMATION ON stepUp for 1s ease-in-out forwards */
+.bar {
+    animation: stepUp 1s ease-in-out forwards;
+}
+
+header {
+    background-color: var(--black);
+    width: 100%;
+}
+
+.logo {
+    position: relative; /* This is crucial! */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 5%;
+    background-color: var(--black);
+    flex-wrap: wrap; 
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+
+.logo h1 {
+    color: var(--blue);
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.logo img {
+    width: 10vw; 
+    max-width: 60px; 
+}
+
+#click {
+    display: none;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+}
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+    position: absolute;
+    right: 5%; 
+    top: 25px;
+}
+
+.nav-line {
+    height: 3px;
+    width: 100%; /* Keeps them full width of the 30px container */
+    background-color: var(--white);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+    background-color: var(--black); 
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+    margin-top: 0; 
+}
+
+
+.nav-links li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--blue); 
+    text-decoration: none;
+    font-family: var(--font);
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+.nav-links li a:hover {
+    background-color: var(--blue);
+    color: var(--black);           
+}
+
+
+#click:checked ~ .nav-links {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 50px; 
+}
+
+
+.request{
+    display: flex;
+    flex-direction: column;
+    padding: 150px 30px;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.75)  
+      ), 
+      url('images/vanguard-hero.jpg');
+    background-position: -120px 0;
+    background-size: cover;
+    align-items: center;
+    position: relative;
+}
+.request h2, .request p{
+    color: var(--white);
+}
+.request p{
+    text-align: center;
+    line-height: 1.4;
+}
+.request::after {
+    content: '';
+    position: absolute;
+    bottom: -10px; 
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: rgba(0, 123, 255, 1); 
+    filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 123, 255, 1), 0 0 40px rgba(0, 123, 255, 1);
+    z-index: -1; 
+}
+a.button {
+    padding: 20px 20px;
+    background-color: var(--blue);
+    text-decoration: none;
+    color: var(--white);
+    font-weight: bold;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+a.button:hover{
+    background-color: var(--red);
+}
+.expertise{
+    padding: 30px;
+}
+.expertise h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.expertise p{
+    line-height: 1.4;
+}
+.offer{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+.offer h2{
+    margin-bottom: 20px;
+}
+.blue{
+    display: flex;
+    flex-direction: column;
+    background-color: var(--blue);
+    margin: 10px 0;
+    padding: 30px 10px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--white);
+}
+.blue h3{
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: left;
+    padding-left: 20px;
+}
+.blue p{
+    text-align: left;
+    line-height: 1.4;
+}
+
+/*---changing container---*/
+.data_container{
+    display: flex;
+    flex-direction: column;
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 20px;
+}
+
+.results{
+    padding: 20px 0;
+}
+.results h2, .results p{
+    padding: 10px;
+}
+
+.revenue{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;  
+    margin: 20px 0;  
+}
+.revenue th{
+    background-color: var(--black);
+    padding:10px;
+    border: 2px solid var(--charcoal);
+    padding: 15px;
+}
+.revenue td{
+    background-color: var(--black);
+    border: 2px solid var(--charcoal);
+    padding: 15px;
+}
+.revenue tr:nth-child(even) td{
+    background-color: var(--charcoal);
+}
+.bar_con{
+    padding: 20px 0;
+}
+.contact{
+    display: flex;
+    flex-direction: column;
+    margin: 0px auto;
+    color: var(--white);
+    background-color: var(--black);
+    padding:40px;
+    
+}
+.contact-word{
+    display: flex;
+    flex-direction: column;
+}
+.contact-word h3{
+    padding: 10px;
+}
+.contact-word p{
+    padding-bottom: 20px;
+}
+label {
+   display: inline-block;
+   text-align: left;
+   margin-right: 8px;
+   
+}
+input[type=text], input[type=email], select {
+   box-sizing: border-box;
+   padding: 10px;
+   margin-bottom: 10px;
+   border: 2px solid var(--blue);
+   border-radius: 4px;
+}
+textarea{
+   box-sizing: border-box;
+   padding: 10px;
+   margin-bottom: 10px;
+   border: 2px solid var(--blue);
+   border-radius: 4px;
+}
+input[type=text], 
+input[type=email], 
+textarea,
+.submit {
+   width: 100%; 
+   box-sizing: border-box; 
+   display: block;
+}
+textarea{
+    min-height: 100px;
+}
+.submit {
+   background-color: var(--blue);
+   color: white;
+   padding: 15px;
+   margin: 10px 0;
+   border: none;
+   border-radius: 4px;
+   cursor: pointer;
+   font-size: 1.1rem;
+   font-weight: bold;
+}
+
+.contact-info{
+    padding: 20px;
+    padding-bottom: 80px;
+    color: var(--white);
+    background-color: var(--black);
+    text-align: center;
+    line-height: 1.4;
+}
+
+.email{
+    color: var(--blue);
+}
+.phone{
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* MEDIA QUERIES (MEDIUM) */ 
+@media all and (min-width: 800px)
+{   
+    .data h3, 
+    .bar_con h3 {
+        margin-top: 0;  
+        margin-bottom: 20px; 
+        line-height: 1; 
+    }
+    #bar-chart {
+        display: flex;
+        align-items: flex-end; 
+        justify-content: space-between;
+        height: 250px;        
+        margin-top: 0;        
+        padding-top: 0;
+    }
+    .data, .bar_con {
+        display: block;
+        padding-top: 0;
+        margin-top: 0;
+    }
+    .data_container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 50px 5%;
+        margin: 0 auto;
+        width: 90%;
+        align-items: start;
+    }
+    .results {
+        grid-column: 1/3;
+    }
+    .data{
+        grid-column: 1;
+    }
+    .bar_con {
+        grid-column: 2;
+    }
+    .data, .bar_con {
+    margin-top: 0;
+    }
+    .menu-toggle, #click {
+    display: none;
+}
+
+    .menu-toggle, #click {
+        display: none;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: row; 
+        list-style: none;
+        background-color: transparent; 
+        max-height: none;       
+        opacity: 1;
+        overflow: visible;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    .nav-links li {
+        margin-left: 10px;
+    }
+    .nav-links li a {
+        display: block;
+        padding: 10px 20px;    
+        color: var(--blue);     
+        text-decoration: none;
+        font-weight: 600;
+        background-color: transparent;
+        transition: all 0.3s ease; 
+    }
+    .nav-links li a:hover {
+        background-color: var(--blue); 
+        color: var(--black);           
+        border-radius: 4px;            
+    }
+}   
+
+/* MEDIA QUERIES (LARGE) */
+@media all and (min-width: 1024px)
+{
+    .offer{
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 20px;
+        padding: 50px 5%;
+    }
+    .offer h2{
+        grid-column: 1/4;
+        margin-bottom: 20px;
+    }
+    
+     form {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr; 
+        gap: 20px;
+        align-items: start;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column; 
+    }
+    .full-width {
+        grid-column: 1; 
+    }
+    .submit {
+        grid-column: 2; 
+        align-self: start; 
+        height: 50px;   
+        background-color: var(--blue);
+        color: var(--black);
+        font-weight: bold;
+        border: none;
+    }
+    input, textarea {
+        width: 100%; 
+        padding: 10px;
+        margin-top: 5px;
+    }
+
+}
+
